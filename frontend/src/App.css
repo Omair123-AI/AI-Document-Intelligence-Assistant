@@ -1,0 +1,192 @@
+.app-layout {
+  display:    flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ──────────────────────────────── */
+.sidebar {
+  background:  var(--bg2);
+  border-right:1px solid var(--border);
+  display:     flex;
+  flex-direction: column;
+  position:    fixed;
+  top: 0; left: 0;
+  height:      100vh;
+  z-index:     100;
+  overflow:    hidden;
+}
+
+.sidebar-header {
+  display:        flex;
+  align-items:    center;
+  justify-content:space-between;
+  padding:        18px 14px;
+  border-bottom:  1px solid var(--border);
+  min-height:     62px;
+  gap:            8px;
+}
+
+.brand {
+  display:     flex;
+  align-items: center;
+  gap:         9px;
+  font-size:   16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow:    hidden;
+}
+
+.toggle-btn {
+  background:   var(--surface);
+  border:       1px solid var(--border);
+  color:        var(--text2);
+  border-radius:6px;
+  width:        30px; height: 30px;
+  display:      flex;
+  align-items:  center;
+  justify-content: center;
+  flex-shrink:  0;
+  transition:   all 0.2s;
+}
+.toggle-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.sidebar-nav {
+  flex:       1;
+  padding:    10px 8px;
+  display:    flex;
+  flex-direction: column;
+  gap:        3px;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display:     flex;
+  align-items: center;
+  gap:         11px;
+  padding:     9px 12px;
+  border-radius:8px;
+  color:       var(--text2);
+  font-size:   14px;
+  font-weight: 500;
+  transition:  all 0.18s;
+  white-space: nowrap;
+  overflow:    hidden;
+}
+.nav-item:hover  { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: rgba(108,99,255,.15); color: var(--accent); }
+.nav-item.active svg { color: var(--accent); }
+
+/* Active doc badge */
+.doc-badge-wrap {
+  margin:       8px;
+  padding:      11px;
+  background:   var(--surface);
+  border:       1px solid var(--border);
+  border-radius:8px;
+}
+.doc-badge-inner {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  font-size:   12px;
+  margin-bottom:5px;
+  overflow:    hidden;
+}
+.doc-badge-name {
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+  color:         var(--text);
+  font-size:     12px;
+}
+.doc-badge-stats {
+  display:     flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size:   11px;
+  color:       var(--text2);
+}
+
+/* ── Main content ─────────────────────────── */
+.main-content {
+  flex:       1;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Page wrapper ─────────────────────────── */
+.page {
+  padding:   28px 32px;
+  max-width: 1280px;
+}
+
+.page-header { margin-bottom: 28px; }
+
+.page-title {
+  font-size:   26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.page-subtitle {
+  color:     var(--text2);
+  font-size: 14px;
+}
+
+/* ── Stat card ────────────────────────────── */
+.stat-card {
+  background:    var(--surface);
+  border:        1px solid var(--border);
+  border-radius: var(--radius);
+  padding:       18px;
+  display:       flex;
+  flex-direction:column;
+  gap:           8px;
+  transition:    border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--accent); }
+
+.stat-icon {
+  width:        38px; height: 38px;
+  border-radius:9px;
+  display:      flex;
+  align-items:  center;
+  justify-content: center;
+  margin-bottom:2px;
+}
+.stat-value {
+  font-size:   24px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+.stat-label {
+  font-size:      11px;
+  color:          var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ── Alert ────────────────────────────────── */
+.alert {
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  padding:       11px 16px;
+  border-radius: 8px;
+  font-size:     13px;
+  margin-bottom: 14px;
+}
+.alert-error {
+  background: rgba(255,82,82,.1);
+  border:     1px solid var(--error);
+  color:      var(--error);
+}
+.alert-success {
+  background: rgba(0,230,118,.08);
+  border:     1px solid var(--success);
+  color:      var(--success);
+}
+
+@media (max-width: 768px) {
+  .page { padding: 16px; }
+}
